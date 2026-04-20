@@ -4,7 +4,10 @@
     <aside class="chat-sidebar">
       <div class="chat-sidebar__header">
         <h3>对话历史</h3>
-        <button class="ivy-btn ivy-btn--primary ivy-btn--sm" @click="newSession">＋ 新建</button>
+        <button class="ivy-btn ivy-btn--primary ivy-btn--sm" @click="newSession">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          新建
+        </button>
       </div>
       <div class="chat-sidebar__list">
         <div
@@ -13,8 +16,11 @@
           :class="['session-item', { 'session-item--active': activeSessionId === session.id }]"
           @click="activeSessionId = session.id"
         >
-          <span class="session-item__title">{{ session.title }}</span>
-          <span class="session-item__time">{{ session.createdAt }}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <div class="session-item__info">
+            <span class="session-item__title">{{ session.title }}</span>
+            <span class="session-item__time">{{ session.createdAt }}</span>
+          </div>
         </div>
       </div>
     </aside>
@@ -23,7 +29,13 @@
     <div class="chat-main">
       <div class="chat-messages" ref="messagesRef">
         <div v-if="!activeMessages.length" class="chat-empty">
-          <div class="chat-empty__icon">🌿</div>
+          <div class="chat-empty__icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
           <h2>你好，我是 Ivy</h2>
           <p>你的 AI 校园助手。可以问我课程政策、成绩查询、Office Hour 预约等问题。</p>
           <div class="chat-empty__suggestions">
@@ -35,16 +47,24 @@
           :key="msg.id"
           :class="['msg', `msg--${msg.role}`]"
         >
-          <div class="msg__avatar">{{ msg.role === 'user' ? '👨‍🎓' : '🌿' }}</div>
+          <div class="msg__avatar">
+            <svg v-if="msg.role === 'assistant'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
           <div class="msg__body">
             <div class="msg__content" v-html="renderMarkdown(msg.content)"></div>
             <div v-if="msg.sources?.length" class="msg__sources">
-              <span v-for="src in msg.sources" :key="src.title" class="msg__source">📎 {{ src.title }}</span>
+              <span v-for="src in msg.sources" :key="src.title" class="msg__source">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                {{ src.title }}
+              </span>
             </div>
           </div>
         </div>
         <div v-if="typing" class="msg msg--assistant">
-          <div class="msg__avatar">🌿</div>
+          <div class="msg__avatar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
           <div class="msg__body">
             <div class="msg__content msg__typing"><span></span><span></span><span></span></div>
           </div>
@@ -60,8 +80,8 @@
             placeholder="向 Ivy 提问..."
             @keydown.enter="sendMessage"
           />
-          <button class="chat-input-send" @click="sendMessage" :disabled="!input.trim()">
-            <span>↑</span>
+          <button class="chat-input-send" @click="sendMessage" :disabled="!input.trim()" aria-label="发送">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
           </button>
         </div>
         <p class="chat-disclaimer">Ivy 基于 AI 生成回复，建议关键信息以官方渠道确认。</p>
@@ -97,7 +117,6 @@ function renderMarkdown(text: string): string {
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\n\n/g, '</p><p>')
     .replace(/\n/g, '<br>')
-  // Simple table rendering
   if (html.includes('|')) {
     html = html.replace(
       /\|(.+)\|\n?\|[-| ]+\|\n?((?:\|.+\|\n?)+)/g,
@@ -174,7 +193,7 @@ async function scrollToBottom() {
   display: flex;
   height: calc(100vh - var(--ivy-topbar-height) - 48px);
   margin: -24px;
-  background: var(--ivy-surface);
+  background: var(--ivy-surface-solid);
 }
 
 .chat-sidebar {
@@ -196,6 +215,7 @@ async function scrollToBottom() {
 .chat-sidebar__header h3 {
   font-size: 14px;
   color: var(--ivy-text-secondary);
+  font-weight: 600;
 }
 
 .chat-sidebar__list {
@@ -205,23 +225,33 @@ async function scrollToBottom() {
 }
 
 .session-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 10px 12px;
   border-radius: var(--ivy-radius);
   cursor: pointer;
   margin-bottom: 2px;
   transition: background 0.15s;
+  color: var(--ivy-text-secondary);
 }
 
 .session-item:hover {
-  background: var(--ivy-surface);
+  background: var(--ivy-surface-hover);
 }
 
 .session-item--active {
   background: var(--ivy-primary-light);
+  color: var(--ivy-primary);
+}
+
+.session-item__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .session-item__title {
-  display: block;
   font-size: 14px;
   font-weight: 500;
   color: var(--ivy-text);
@@ -262,7 +292,6 @@ async function scrollToBottom() {
 }
 
 .chat-empty__icon {
-  font-size: 48px;
   margin-bottom: 16px;
 }
 
@@ -288,7 +317,7 @@ async function scrollToBottom() {
   padding: 8px 16px;
   border: 1px solid var(--ivy-border);
   border-radius: var(--ivy-radius-full);
-  background: #fff;
+  background: var(--ivy-surface-solid);
   font-size: 13px;
   cursor: pointer;
   color: var(--ivy-text);
@@ -319,7 +348,6 @@ async function scrollToBottom() {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
   flex-shrink: 0;
   background: var(--ivy-bg);
 }
@@ -344,7 +372,8 @@ async function scrollToBottom() {
 }
 
 .msg--assistant .msg__content {
-  background: var(--ivy-bg);
+  background: var(--ivy-surface);
+  backdrop-filter: blur(10px);
   color: var(--ivy-text);
   border: 1px solid var(--ivy-border);
   border-bottom-left-radius: 4px;
@@ -385,6 +414,9 @@ async function scrollToBottom() {
   background: var(--ivy-primary-light);
   padding: 3px 10px;
   border-radius: var(--ivy-radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .msg__typing span {
@@ -408,7 +440,7 @@ async function scrollToBottom() {
 .chat-input-area {
   padding: 16px 32px 12px;
   border-top: 1px solid var(--ivy-border);
-  background: var(--ivy-surface);
+  background: var(--ivy-surface-solid);
 }
 
 .chat-input-wrapper {
@@ -419,11 +451,12 @@ async function scrollToBottom() {
   border: 1px solid var(--ivy-border);
   border-radius: var(--ivy-radius-full);
   padding: 4px 4px 4px 20px;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .chat-input-wrapper:focus-within {
   border-color: var(--ivy-primary);
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
 }
 
 .chat-input-field {
@@ -432,7 +465,7 @@ async function scrollToBottom() {
   background: none;
   outline: none;
   font-size: 14px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   color: var(--ivy-text);
 }
 
@@ -448,7 +481,6 @@ async function scrollToBottom() {
   color: #fff;
   border: none;
   cursor: pointer;
-  font-size: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -463,5 +495,9 @@ async function scrollToBottom() {
   font-size: 11px;
   color: var(--ivy-text-muted);
   margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .chat-sidebar { display: none; }
 }
 </style>

@@ -1,9 +1,18 @@
 <template>
   <div class="dashboard">
+    <div class="dashboard-header">
+      <div>
+        <h1 class="dashboard-title">学情概览</h1>
+        <p class="dashboard-subtitle">{{ student?.name }} · {{ student?.major }}</p>
+      </div>
+    </div>
     <div class="bento-grid">
-      <!-- GPA Card (large) -->
-      <div class="ivy-card ivy-card--accent-left bento-gpa">
-        <h3 class="card-title">GPA 概览</h3>
+      <!-- GPA Card -->
+      <div class="ivy-card bento-gpa">
+        <h3 class="card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          GPA 概览
+        </h3>
         <div class="gpa-numbers">
           <div class="gpa-item">
             <span class="gpa-label">本学期</span>
@@ -12,20 +21,25 @@
           <div class="gpa-divider"></div>
           <div class="gpa-item">
             <span class="gpa-label">累计</span>
-            <span class="gpa-value">{{ student?.cumulativeGpa }}</span>
+            <span class="gpa-value gpa-value--secondary">{{ student?.cumulativeGpa }}</span>
           </div>
-          <div class="gpa-trend gpa-trend--down">
-            ↓ {{ (student?.cumulativeGpa! - student?.semesterGpa!).toFixed(2) }}
+          <div :class="['gpa-trend', semesterGpaDown ? 'gpa-trend--down' : 'gpa-trend--up']">
+            <svg v-if="semesterGpaDown" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>
+            <svg v-else width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            {{ gpaDiff }}
           </div>
         </div>
       </div>
 
       <!-- Credit Progress -->
       <div class="ivy-card bento-credit">
-        <h3 class="card-title">学分进度</h3>
+        <h3 class="card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          学分进度
+        </h3>
         <div class="credit-ring-wrapper">
           <svg class="credit-ring" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#E5E7EB" stroke-width="10" />
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(8,145,178,0.1)" stroke-width="10" />
             <circle
               cx="60" cy="60" r="50" fill="none"
               stroke="url(#creditGrad)" stroke-width="10"
@@ -36,8 +50,8 @@
             />
             <defs>
               <linearGradient id="creditGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#2D6BE4" />
-                <stop offset="100%" stop-color="#27AE60" />
+                <stop offset="0%" stop-color="#0891B2" />
+                <stop offset="100%" stop-color="#22C55E" />
               </linearGradient>
             </defs>
             <text x="60" y="55" text-anchor="middle" class="credit-ring__text">
@@ -51,7 +65,10 @@
 
       <!-- GPA Trend Chart -->
       <div class="ivy-card bento-trend">
-        <h3 class="card-title">GPA 趋势</h3>
+        <h3 class="card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          GPA 趋势
+        </h3>
         <div class="chart-area">
           <div class="mini-chart">
             <div class="chart-y-axis">
@@ -59,17 +76,28 @@
             </div>
             <div class="chart-body">
               <svg viewBox="0 0 300 150" class="line-chart">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(8,145,178,0.2)" />
+                    <stop offset="100%" stop-color="rgba(8,145,178,0)" />
+                  </linearGradient>
+                </defs>
+                <polygon
+                  :points="`${gpaChartPoints} 290,150 10,150`"
+                  fill="url(#areaGrad)"
+                />
                 <polyline
                   :points="gpaChartPoints"
                   fill="none"
-                  stroke="#2D6BE4"
+                  stroke="#0891B2"
                   stroke-width="2.5"
                   stroke-linejoin="round"
+                  stroke-linecap="round"
                 />
                 <circle
                   v-for="(pt, i) in gpaPoints" :key="i"
                   :cx="pt.x" :cy="pt.y" r="4"
-                  fill="#2D6BE4"
+                  fill="#0891B2"
                   class="chart-dot"
                 />
               </svg>
@@ -81,9 +109,12 @@
         </div>
       </div>
 
-      <!-- Course List (large) -->
+      <!-- Course List -->
       <div class="ivy-card bento-courses">
-        <h3 class="card-title">本学期课程</h3>
+        <h3 class="card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          本学期课程
+        </h3>
         <table class="ivy-table">
           <thead>
             <tr>
@@ -129,6 +160,16 @@ const student = computed(() => {
   return stored ? JSON.parse(stored) as StudentProfile : null
 })
 
+const semesterGpaDown = computed(() => {
+  if (!student.value) return true
+  return student.value.semesterGpa < student.value.cumulativeGpa
+})
+
+const gpaDiff = computed(() => {
+  if (!student.value) return '0.00'
+  return Math.abs(student.value.cumulativeGpa! - student.value.semesterGpa!).toFixed(2)
+})
+
 const progress = computed(() => {
   if (!student.value) return 0
   return student.value.completedCredits / student.value.requiredCredits
@@ -158,6 +199,21 @@ function goToCourse(id: number) {
 </script>
 
 <style scoped>
+.dashboard-header {
+  margin-bottom: 24px;
+}
+
+.dashboard-title {
+  font-size: 24px;
+  color: var(--ivy-text);
+}
+
+.dashboard-subtitle {
+  font-size: 14px;
+  color: var(--ivy-text-secondary);
+  margin-top: 2px;
+}
+
 .bento-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -171,10 +227,17 @@ function goToCourse(id: number) {
 .bento-courses { grid-column: 2 / 3; grid-row: 2 / 3; }
 
 .card-title {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--ivy-text-secondary);
   font-weight: 600;
   margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-title svg {
+  color: var(--ivy-primary);
 }
 
 /* GPA Card */
@@ -196,33 +259,41 @@ function goToCourse(id: number) {
 }
 
 .gpa-value {
-  font-family: 'Outfit', sans-serif;
-  font-size: 36px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 40px;
   font-weight: 700;
   color: var(--ivy-primary);
+  line-height: 1;
+}
+
+.gpa-value--secondary {
+  color: var(--ivy-secondary);
 }
 
 .gpa-divider {
   width: 1px;
   height: 48px;
-  background: var(--ivy-border);
+  background: var(--ivy-border-solid);
 }
 
 .gpa-trend {
   font-size: 14px;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: var(--ivy-radius-full);
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .gpa-trend--down {
   color: var(--ivy-danger);
-  background: #FFEBEE;
+  background: var(--ivy-danger-light);
 }
 
 .gpa-trend--up {
   color: var(--ivy-success);
-  background: var(--ivy-secondary-light);
+  background: var(--ivy-success-light);
 }
 
 /* Credit Ring */
@@ -242,7 +313,7 @@ function goToCourse(id: number) {
 }
 
 .credit-ring__text {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 18px;
   font-weight: 700;
   fill: var(--ivy-text);
@@ -321,22 +392,35 @@ function goToCourse(id: number) {
 
 .grade-badge {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 2px 10px;
   border-radius: var(--ivy-radius-sm);
   font-weight: 600;
   font-size: 13px;
+  font-family: 'Poppins', sans-serif;
 }
 
-.grade--a { background: var(--ivy-secondary-light); color: var(--ivy-success); }
+.grade--a { background: var(--ivy-success-light); color: var(--ivy-success); }
 .grade--b { background: var(--ivy-primary-light); color: var(--ivy-primary); }
-.grade--c { background: #FFF3E0; color: var(--ivy-warning); }
-.grade--d { background: #FFEBEE; color: var(--ivy-danger); }
+.grade--c { background: var(--ivy-warning-light); color: var(--ivy-warning); }
+.grade--d { background: var(--ivy-danger-light); color: var(--ivy-danger); }
 
 .rank-tag {
   font-size: 12px;
   color: var(--ivy-text-secondary);
-  background: var(--ivy-bg);
-  padding: 2px 8px;
+  background: rgba(8, 145, 178, 0.06);
+  padding: 2px 10px;
   border-radius: var(--ivy-radius-full);
+}
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-gpa,
+  .bento-credit,
+  .bento-trend,
+  .bento-courses {
+    grid-column: 1;
+  }
 }
 </style>
