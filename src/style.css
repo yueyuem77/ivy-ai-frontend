@@ -1,0 +1,322 @@
+/* =============================================
+   Ivy.ai Design System — Clean Academic Light
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Brand */
+  --ivy-primary: #2D6BE4;
+  --ivy-primary-hover: #1D5BD4;
+  --ivy-primary-light: #EBF1FD;
+  --ivy-secondary: #27AE60;
+  --ivy-secondary-light: #E8F8EF;
+
+  /* Semantic */
+  --ivy-success: #27AE60;
+  --ivy-warning: #F2994A;
+  --ivy-danger: #EB5757;
+  --ivy-info: #2D6BE4;
+
+  /* Surfaces */
+  --ivy-bg: #F5F6FA;
+  --ivy-surface: #FFFFFF;
+  --ivy-surface-hover: #F0F4FF;
+  --ivy-surface-elevated: #FFFFFF;
+
+  /* Text */
+  --ivy-text: #1A1A2E;
+  --ivy-text-secondary: #6B7280;
+  --ivy-text-muted: #9CA3AF;
+
+  /* Border & Dividers */
+  --ivy-border: #E5E7EB;
+  --ivy-border-focus: #2D6BE4;
+
+  /* Navigation */
+  --ivy-nav-bg: #2D3A4A;
+  --ivy-nav-text: #FFFFFF;
+  --ivy-nav-text-muted: #9CA3AF;
+
+  /* Shadows */
+  --ivy-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --ivy-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --ivy-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Radius */
+  --ivy-radius: 8px;
+  --ivy-radius-sm: 6px;
+  --ivy-radius-lg: 12px;
+  --ivy-radius-full: 9999px;
+
+  /* Transitions */
+  --ivy-transition: 0.2s ease;
+
+  /* Spacing */
+  --ivy-sidebar-width: 60px;
+  --ivy-topbar-height: 56px;
+  --ivy-content-sidebar-width: 200px;
+}
+
+/* =============================================
+   Reset & Base
+   ============================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ivy-text);
+  background: var(--ivy-bg);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--ivy-primary);
+  text-decoration: none;
+  transition: color var(--ivy-transition);
+}
+
+a:hover {
+  color: var(--ivy-primary-hover);
+}
+
+/* =============================================
+   Utility Classes
+   ============================================= */
+
+/* Cards */
+.ivy-card {
+  background: var(--ivy-surface);
+  border-radius: var(--ivy-radius);
+  box-shadow: var(--ivy-shadow-sm);
+  padding: 20px;
+  transition: box-shadow var(--ivy-transition);
+}
+
+.ivy-card:hover {
+  box-shadow: var(--ivy-shadow-md);
+}
+
+.ivy-card--flat {
+  box-shadow: none;
+  border: 1px solid var(--ivy-border);
+}
+
+.ivy-card--accent-left {
+  border-left: 3px solid var(--ivy-primary);
+}
+
+.ivy-card--success-left {
+  border-left: 3px solid var(--ivy-success);
+}
+
+.ivy-card--warning-left {
+  border-left: 3px solid var(--ivy-warning);
+}
+
+.ivy-card--danger-left {
+  border-left: 3px solid var(--ivy-danger);
+}
+
+/* Buttons */
+.ivy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--ivy-radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all var(--ivy-transition);
+  white-space: nowrap;
+}
+
+.ivy-btn--primary {
+  background: var(--ivy-primary);
+  color: #FFFFFF;
+}
+
+.ivy-btn--primary:hover {
+  background: var(--ivy-primary-hover);
+}
+
+.ivy-btn--primary:disabled {
+  background: var(--ivy-text-muted);
+  cursor: not-allowed;
+}
+
+.ivy-btn--outline {
+  background: transparent;
+  border: 1px solid var(--ivy-border);
+  color: var(--ivy-text);
+}
+
+.ivy-btn--outline:hover {
+  background: var(--ivy-surface-hover);
+  border-color: var(--ivy-primary);
+  color: var(--ivy-primary);
+}
+
+.ivy-btn--success {
+  background: transparent;
+  border: 1px solid var(--ivy-success);
+  color: var(--ivy-success);
+}
+
+.ivy-btn--success:hover {
+  background: var(--ivy-secondary-light);
+}
+
+.ivy-btn--warning {
+  background: transparent;
+  border: 1px solid var(--ivy-warning);
+  color: var(--ivy-warning);
+}
+
+.ivy-btn--danger {
+  background: transparent;
+  border: 1px solid var(--ivy-danger);
+  color: var(--ivy-danger);
+}
+
+.ivy-btn--sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.ivy-btn--lg {
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+/* Badges */
+.ivy-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--ivy-radius-full);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ivy-badge--green {
+  background: var(--ivy-secondary-light);
+  color: var(--ivy-success);
+}
+
+.ivy-badge--blue {
+  background: var(--ivy-primary-light);
+  color: var(--ivy-primary);
+}
+
+.ivy-badge--orange {
+  background: #FFF3E0;
+  color: var(--ivy-warning);
+}
+
+.ivy-badge--red {
+  background: #FFEBEE;
+  color: var(--ivy-danger);
+}
+
+.ivy-badge--grey {
+  background: #F3F4F6;
+  color: var(--ivy-text-secondary);
+}
+
+/* Inputs */
+.ivy-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--ivy-border);
+  border-radius: var(--ivy-radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--ivy-text);
+  background: var(--ivy-surface);
+  transition: border-color var(--ivy-transition), box-shadow var(--ivy-transition);
+  outline: none;
+}
+
+.ivy-input::placeholder {
+  color: var(--ivy-text-muted);
+}
+
+.ivy-input:focus {
+  border-color: var(--ivy-primary);
+  box-shadow: 0 0 0 3px rgba(45, 107, 228, 0.12);
+}
+
+/* Tables */
+.ivy-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ivy-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ivy-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--ivy-border);
+}
+
+.ivy-table td {
+  padding: 12px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--ivy-border);
+}
+
+.ivy-table tr:hover td {
+  background: var(--ivy-surface-hover);
+}
+
+.ivy-table tr {
+  cursor: pointer;
+  transition: background var(--ivy-transition);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ivy-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ivy-text-muted);
+}
